@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Helpdesk Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 230px;
+            background: #123b70;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 7px;
+        }
+
+        .sidebar a:hover {
+            background: #2563a6;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #123b70;
+        }
+
+        button:hover {
+    background: #1d4ed8;
+}
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+        .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+        .total {
+            font-size: 35px;
+            color: #2563eb;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        h3 {
+            margin-bottom: 20px;
+            color: #123b70;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 7px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: #0644ff;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+     
+
+
+        @media (max-width: 700px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>IT Helpdesk</h2>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/tickets">View Tickets</a>
+        <a href="/logout">Logout</a> 
+    </div>
+
+    <div class="main">
+
+        <div class="header">
+            <h1>IT Helpdesk Dashboard</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Support Tickets</h3>
+            <div class="total">{{ total_tickets }}</div>
+            <p>Tickets registered in the system</p>
+        </div>
+<div class="card">
+            <h3>Open Tickets</h3> 
+            <div class="total">{{ open_tickets }}</div>
+        </div>
+
+        <div class="card">
+            <h3>In Progress Tickets</h3>
+            <div class="total">{{ in_progress_tickets }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Closed Tickets</h3>
+            <div class="total">{{ closed_tickets }}</div>
+        </div> 
+        <div class="card">
+            <h3>Create a Support Ticket</h3>
+
+            <form method="POST" action="/create_ticket">
+
+                <label>Employee Name</label>
+                <input type="text" name="employee_name"
+                       placeholder="Enter employee name" required>
+
+                <label>Issue Description</label>
+                <textarea name="description"
+                          placeholder="Describe your IT issue"
+                          required></textarea>
+
+                <label>Issue Priority</label>
+                <select name="priority" required>
+                    <option value="">Select Priority</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+
+                <button type="submit">Submit Ticket</button>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
